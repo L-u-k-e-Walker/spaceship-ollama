@@ -4,6 +4,11 @@ import { defineConfig } from "vite"
 
 export default defineConfig({
   base: "/spaceship/",
+  server: {
+    proxy: {
+      "/ollama": { target: process.env.OLLAMA_URL ?? "http://localhost:11434", rewrite: (path) => path.replace(/^\/ollama/, "") },
+    },
+  },
   build: {
     rollupOptions: {
       input: {

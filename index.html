@@ -647,7 +647,7 @@
       #sound-toggle[aria-pressed="false"] {
         color: var(--ink-4);
       }
-      /* Asks for the API keys each time live mode is entered. */
+      /* Asks for the Ollama model each time live mode is entered. */
       #live-keys {
         width: min(48ch, 100% - 2 * var(--padding));
         padding: calc(2 * var(--gap));
@@ -684,9 +684,7 @@
         button {
           font: inherit;
         }
-        /* Masked text rather than password fields, which password managers offer to save whatever autocomplete says. */
         input {
-          -webkit-text-security: disc;
           border: var(--hair) solid var(--ink-3);
           &:focus {
             border-color: var(--hot);
@@ -877,37 +875,18 @@
     <dialog id="live-keys" aria-labelledby="live-keys-title" aria-describedby="live-keys-note" closedby="closerequest">
       <form method="dialog" autocomplete="off">
         <h2 id="live-keys-title">launch</h2>
-        <p id="live-keys-note">Lift off from the simulator to call the real API with your own keys, kept in this browser's local storage.</p>
+        <p id="live-keys-note">Lift off from the simulator to call your local Ollama model.</p>
         <label
-          >cerebras
+          >model
           <input
-            name="cerebras"
+            name="model"
             type="text"
             required
             autocomplete="off"
             autocapitalize="off"
             autocorrect="off"
             spellcheck="false"
-            data-1p-ignore
-            data-lpignore="true"
-            data-bwignore
-            data-form-type="other"
             autofocus
-        /></label>
-        <label
-          >gemini
-          <input
-            name="gemini"
-            type="text"
-            required
-            autocomplete="off"
-            autocapitalize="off"
-            autocorrect="off"
-            spellcheck="false"
-            data-1p-ignore
-            data-lpignore="true"
-            data-bwignore
-            data-form-type="other"
         /></label>
         <p class="actions">
           <button type="button" command="close" commandfor="live-keys">abort</button>
